@@ -10,9 +10,8 @@ permissions: {}
 
 jobs:
   coverage:
-    uses: lumirelle/workflows/.github/workflows/ci-coverage.yml@v11
+    uses: lumirelle/workflows/.github/workflows/ci-coverage.yml@v12
     permissions:
       id-token: write
     with:
       cache-preset: nub
-      primary-os: ubuntu-latest
