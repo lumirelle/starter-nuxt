@@ -18,16 +18,12 @@ export function setJsonLd(schema: WithContext<Thing> | WithContext<Thing>[]): vo
 /**
  * Create WebSite schema with search action
  */
-export function createWebSiteSchema(options?: {
-  name?: string
-  description?: string
-}): WithContext<WebSite> {
+export function createWebSiteSchema(options?: { name?: string; description?: string }): WithContext<WebSite> {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    'name': options?.name ?? 'Starter template for Nuxt 4',
-    'url': 'https://starter-nuxt.lumirelle.me',
-    'description':
-      options?.description ?? 'This is a Nuxt 4 application template, built on top of Vite 8.',
+    name: options?.name ?? 'Starter template for Nuxt 4',
+    url: 'https://starter-nuxt.lumirelle.me',
+    description: options?.description ?? 'This is a Nuxt 4 application template, built on top of Vite 8.',
   }
 }

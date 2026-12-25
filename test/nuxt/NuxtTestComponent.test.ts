@@ -10,7 +10,7 @@ import NuxtTestComponent from '~/components/NuxtTestComponent.vue'
 describe('component NuxtTestComponent', () => {
   it('mounts and renders via mount() properly', () => {
     const text = 'custom-text'
-    const wrapper = mount(NuxtTestComponent, { propsData: { text } })
+    const wrapper = mount(NuxtTestComponent, { props: { text } })
     expect(wrapper.text()).toContain(text)
   })
 

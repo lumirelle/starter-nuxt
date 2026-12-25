@@ -1,6 +1,5 @@
-import type { PresetWind4Theme } from 'unocss'
-import type { IconsOptions } from 'unocss/preset-icons'
 import { FileSystemIconLoader } from '@iconify/utils/lib/loader/node-loaders'
+import type { PresetWind4Theme } from 'unocss'
 import {
   defineConfig,
   presetAttributify,
@@ -10,6 +9,7 @@ import {
   transformerDirectives,
   transformerVariantGroup,
 } from 'unocss'
+import type { IconsOptions } from 'unocss/preset-icons'
 
 export default defineConfig<PresetWind4Theme>({
   presets: [
@@ -23,7 +23,7 @@ export default defineConfig<PresetWind4Theme>({
     presetIcons({
       ...presetLocalIcons(),
       extraProperties: {
-        'display': 'inline-block',
+        display: 'inline-block',
         'forced-color-adjust': 'preserve-parent-color',
         'vertical-align': 'middle',
       },
@@ -47,7 +47,7 @@ export default defineConfig<PresetWind4Theme>({
   shortcuts: [
     // Nuxt & Vite colors
     [
-      /^(bg|text|decoration|border|fill|stroke)-(nuxt|vite)$/,
+      /^(?<prefix>bg|text|decoration|border|fill|stroke)-(?<suffix>nuxt|vite)$/,
       ([, prefix, suffix]) => {
         const color = suffix === 'nuxt' ? 'green-400' : 'purple-500'
         return `${prefix}-${color}`
@@ -55,17 +55,13 @@ export default defineConfig<PresetWind4Theme>({
     ],
     // Vitesse colors, use Nuxt color for normal state, Vite color for hover state, with transition on hover
     [
-      /^(bg|text|decoration|border|fill|stroke)-vitesse$/,
-      ([, prefix]) => {
-        return `${prefix}-nuxt hover:${prefix}-vite transition-colors duration-200 ease-in-out`
-      },
+      /^(?<prefix>bg|text|decoration|border|fill|stroke)-vitesse$/,
+      ([, prefix]) => `${prefix}-nuxt hover:${prefix}-vite transition-colors duration-200 ease-in-out`,
     ],
     // Vitesse colors with specific states
     [
-      /^(bg|text|decoration|border|fill|stroke)-vitesse-(nuxt|vite)$/,
-      ([, prefix, suffix]) => {
-        return `hover:${prefix}-${suffix} transition-colors duration-200 ease-in-out`
-      },
+      /^(?<prefix>bg|text|decoration|border|fill|stroke)-vitesse-(?<suffix>nuxt|vite)$/,
+      ([, prefix, suffix]) => `hover:${prefix}-${suffix} transition-colors duration-200 ease-in-out`,
     ],
   ],
 })

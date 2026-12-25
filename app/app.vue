@@ -1,13 +1,14 @@
 <script lang="ts" setup>
 const darkMode = usePreferredDark()
 const colorMode = useColorMode()
-const colorScheme = computed(() => {
-  return {
-    system: darkMode ? 'dark light' : 'light dark',
-    light: 'only light',
-    dark: 'only dark',
-  }[colorMode.preference]
-})
+const colorScheme = computed(
+  () =>
+    ({
+      system: darkMode ? 'dark light' : 'light dark',
+      light: 'only light',
+      dark: 'only dark',
+    })[colorMode.preference],
+)
 
 const { locale } = useI18n()
 useHead({

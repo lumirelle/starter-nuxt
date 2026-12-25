@@ -10,12 +10,12 @@ const { title, description } = defineProps<{
 
 <template>
   <OgLayout>
-    <div class="px-15 py-12 flex flex-col gap-12 h-full justify-center">
+    <div class="flex h-full flex-col justify-center gap-12 px-15 py-12">
       <OgBrand :height="48" />
 
-      <div v-if="title" class="flex flex-col gap-3 max-w-full">
+      <div v-if="title" class="flex max-w-full flex-col gap-3">
         <div
-          class="text-5xl leading-none tracking-tighter font-mono lg:text-7xl"
+          class="font-mono text-5xl leading-none tracking-tighter lg:text-7xl"
           :style="{ lineClamp: 1, textOverflow: 'ellipsis' }"
         >
           {{ title }}
@@ -24,7 +24,7 @@ const { title, description } = defineProps<{
 
       <div
         v-if="description"
-        class="text-3xl pt-3 opacity-70 lg:text-4xl"
+        class="pt-3 text-3xl opacity-70 lg:text-4xl"
         :style="{ lineClamp: 2, textOverflow: 'ellipsis' }"
       >
         {{ description }}

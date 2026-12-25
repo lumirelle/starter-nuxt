@@ -1,23 +1,20 @@
 {
-  "entry": [
-    "./app/**/*.{ts,vue}",
-    "./server/**/*.{ts,vue}",
-    "./test/**/*.{ts,vue}",
-    "./shared/**/*.ts",
-  ],
+  "entry": ["./app/**/*.{ts,vue}", "./server/**/*.{ts,vue}", "./test/**/*.{ts,vue}", "./shared/**/*.ts"],
   "ignoreDependencies": [
     // For devtools
     "nuxtseo-devtools-host",
     // Frontend libraries
     "@vueuse/core",
     "vue-router",
+    // TypeScript
+    "@vue/content-mapper",
     // Icons
     "@iconify-json/*",
     // Serve tools
     "serve",
     // Quality
     "oxfmt",
-    "vue-tsc",
+    "tsrs",
     // Node.js dependencies manager
     "taze",
   ],

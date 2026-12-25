@@ -10,7 +10,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
     'font: bold 20px system-ui, sans-serif; color: oklch(0.79 0.17 70.66); padding-top: 12px;',
     'font: 16px system-ui, sans-serif; padding-bottom: 12px;',
     from.fullPath,
-    'to ',
+    'to',
     to.fullPath,
     '.',
   )

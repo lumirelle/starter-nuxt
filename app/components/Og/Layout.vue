@@ -2,10 +2,7 @@
 <!-- Thanks to npmx.dev! -->
 
 <template>
-  <div
-    data-theme="dark"
-    class="bg-bg text-fg font-sans h-full w-full block relative overflow-hidden"
-  >
+  <div data-theme="dark" class="bg-bg text-fg relative block h-full w-full overflow-hidden font-sans">
     <slot />
   </div>
 </template>

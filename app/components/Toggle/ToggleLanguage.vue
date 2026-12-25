@@ -3,18 +3,21 @@ const { locale, locales } = useI18n()
 
 const availableLocales = computed(() =>
   locales.value
-    .filter(i => i.code !== locale.value)
-    .map(i => ({ ...i, flag: getNationFlag(i.code) })),
+    .filter((i) => i.code !== locale.value)
+    .map((i) => Object.assign({}, i, { flag: getNationFlag(i.code) })),
 )
 
 function getNationFlag(code: AppLocales.Code): string {
   switch (code) {
-    case 'zh-Hans':
+    case 'zh-Hans': {
       return 'i-twemoji-flag-china'
-    case 'en-US':
+    }
+    case 'en-US': {
       return 'i-twemoji-flag-united-kingdom'
-    default:
+    }
+    default: {
       return 'i-twemoji-flag-united-nations'
+    }
   }
 }
 </script>

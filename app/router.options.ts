@@ -2,6 +2,7 @@ import type { RouterConfig } from 'nuxt/schema'
 
 /** @see https://nuxt.com/docs/4.x/guide/recipes/custom-routing#router-options */
 export default {
+  // oxlint-disable-next-line typescript/no-deprecated
   scrollBehavior(to, from, savedPosition) {
     // If the browser has a saved position (e.g. back/forward navigation), restore it
     if (savedPosition) {

@@ -5,16 +5,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-const props = withDefaults(
-  defineProps<{
-    height?: number
-  }>(),
-  {
-    height: 60,
-  },
-)
+const { height = 60 } = defineProps<{
+  height?: number
+}>()
 
-const width = computed(() => props.height)
+const width = computed(() => height)
 </script>
 
 <template>

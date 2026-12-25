@@ -13,10 +13,27 @@ const APP_LOCALES = [
 ]
 
 export default defineNuxtConfig({
+  typescript: {
+    tsConfig: {
+      contentMappers: [
+        {
+          package: '@vue/content-mapper',
+          extensions: ['.vue'],
+        },
+        {
+          package: '@vue/content-mapper',
+          extensions: ['.vue.md'],
+          options: {
+            format: 'vitepress',
+          },
+        },
+      ],
+    },
+  },
+
   /// keep-sorted
   modules: [
     '@nuxt/a11y',
-    '@nuxt/eslint',
     '@nuxt/fonts',
     '@nuxt/hints',
     '@nuxt/image',
@@ -121,13 +138,6 @@ export default defineNuxtConfig({
     },
     optimizeDeps: {
       include: ['@antfu/utils', '@vueuse/core'],
-    },
-  },
-
-  eslint: {
-    config: {
-      standalone: false,
-      nuxt: { sortConfigKeys: true },
     },
   },
 

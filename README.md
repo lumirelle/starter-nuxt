@@ -65,7 +65,7 @@ Starter template for Nuxt 4
 
 - 🧰 [DevTools](https://github.com/nuxt/devtools) &ndash; Unleash Nuxt Developer Experience.
 
-- 🕵️ [ESLint](https://github.com/nuxt/eslint) &ndash; Provides Nuxt related ESLint rules.
+- 🕵️ [Oxlint](https://oxc.rs/) with [@lumirelle/code-style](https://github.com/lumirelle/code-style) &ndash; Fast, type-aware linting.
 
 - 📝 [Hints](https://github.com/nuxt/hints) &ndash; Provides real-time feedback on your application's performance, accessibility, and security right in your browser.
 
