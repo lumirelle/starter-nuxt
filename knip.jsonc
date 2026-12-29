@@ -15,7 +15,5 @@
     // Quality
     "oxfmt",
     "tsrs",
-    // Node.js dependencies manager
-    "taze",
   ],
 }

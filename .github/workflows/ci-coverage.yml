@@ -20,4 +20,4 @@ jobs:
       id-token: write
     with:
       repository: lumirelle/starter-nuxt
-      cache-preset: nub
+      cache-preset: aube

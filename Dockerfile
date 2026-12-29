@@ -2,7 +2,7 @@ FROM jdxcode/mise:latest AS build-stage
 
 WORKDIR /app
 
-COPY mise.toml mise.lock package.json nub.lock ./
+COPY mise.toml mise.lock package.json aube-lock.yaml aube-workspace.yaml ./
 
 RUN mise install && mise deps
 

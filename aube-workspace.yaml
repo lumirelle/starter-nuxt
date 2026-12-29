@@ -1,0 +1,13 @@
+minimumReleaseAgeExclude:
+  - '@lumirelle/code-style'
+  - '@vue/content-mapper'
+
+# TypeScript compiler has issues to follow symlinks outside the project,
+# global virtual store will result type missing.
+enableGlobalVirtualStore: false
+
+overrides:
+  vite: '^8.4.1'
+
+patchedDependencies:
+  'knip@6.59.0': 'patches/knip@6.59.0.patch'

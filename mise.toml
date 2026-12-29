@@ -3,20 +3,13 @@
 [tools]
 # Environments
 node = 'latest'
-nub = 'latest'
+aube = 'latest'
 # Linters & Formatters
 hk = 'latest'
 stylua = 'latest'
 pkl = 'latest'
 
-[hooks.postinstall]
-run = 'nub pm pin'
-
-[deps.nub]
-description = 'Automatically install Node.js dependencies via nub.'
-sources = ['mise.toml', 'mise.lock', 'package.json', 'nub.lock']
-outputs = ['node_modules/']
-run = 'nub install'
+[deps.aube]
 auto = true
 
 [env]
@@ -42,7 +35,7 @@ description = "Start the production server."
 usage = '''
 flag "--static" help="Whether to start the static site."
 '''
-run = "{{ 'serve .output/public' if usage.static else 'nub .output/server/index.mjs' }}"
+run = "{{ 'serve .output/public' if usage.static else 'node .output/server/index.mjs' }}"
 
 [tasks.check]
 description = 'Run all checks.'

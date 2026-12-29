@@ -97,6 +97,6 @@ If you prefer to do it manually with the cleaner git history
 ```bash
 npx degit lumirelle/starter-nuxt my-nuxt-app
 cd my-nuxt-app
-# Nub (https://nubjs.com), The all-in-one JavaScript toolkit that augments Node.js instead of trying to replace it
-nub i
+# aube (https://aube.sh)
+aube i
 ```
