@@ -1,9 +1,8 @@
-name: CI Coverage
+name: Coverage
 
 on:
   push:
     branches: ['**']
-    tags: ['!**']
   pull_request:
     branches: [main]
 
@@ -11,13 +10,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-permissions: {}
+permissions:
+  contents: read
+  id-token: write
 
 jobs:
   coverage:
-    uses: lumirelle/workflows/.github/workflows/ci-coverage.yml@v12
-    permissions:
-      id-token: write
+    name: codecov
+    if: github.repository == 'lumirelle/starter-nuxt'
+    uses: lumirelle/workflows/.github/workflows/coverage.yml@v13
     with:
-      repository: lumirelle/starter-nuxt
       cache-preset: aube
