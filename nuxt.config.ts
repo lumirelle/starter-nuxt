@@ -111,7 +111,10 @@ export default defineNuxtConfig({
    * @see https://github.com/nuxt/nuxt/blob/main/packages/schema/src/config/experimental.ts for default values
    */
   experimental: {
-    inlineRouteRules: true,
+    // Prefer routeRules in nuxt.config.ts over defineRouteRules() in pages.
+    // In Nuxt 4.7.1, inlineRouteRules makes ordinary component edits trigger a full page reload
+    // instead of preserving component state through HMR.
+    // inlineRouteRules: true,
     nitroAutoImports: true,
     typedPages: true,
   },
