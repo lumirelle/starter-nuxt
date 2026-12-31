@@ -136,9 +136,6 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    css: {
-      transformer: 'lightningcss',
-    },
     optimizeDeps: {
       include: ['@antfu/utils', '@vueuse/core'],
     },
