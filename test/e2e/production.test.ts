@@ -1,9 +1,9 @@
 /**
- * @file A demo for testing Nuxt in an end-to-end browser environment
+ * @file Test the server response and hydrated page against the same production build.
  */
 
 import { fileURLToPath } from 'node:url'
-import { createPage, setup } from '@nuxt/test-utils/e2e'
+import { $fetch, createPage, setup } from '@nuxt/test-utils/e2e'
 import { describe, expect, it } from 'vitest'
 
 /**
@@ -14,6 +14,13 @@ import { describe, expect, it } from 'vitest'
 await setup({
   rootDir: fileURLToPath(new URL('../../', import.meta.url)),
   browser: true,
+})
+
+describe('server', () => {
+  it('/ -> should contain html doctype', async () => {
+    const html = await $fetch<string>('/')
+    expect(html.slice(0, 15)).toMatchInlineSnapshot(`"<!DOCTYPE html>"`)
+  })
 })
 
 describe('browser', () => {
